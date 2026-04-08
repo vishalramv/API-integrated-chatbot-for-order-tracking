@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Order Tracking Chatbot</title>
+  <style>
+    body {
+      font-family: Arial;
+      background: #f4f6f8;
+    }
+
+    .chat-container {
+      width: 400px;
+      margin: 50px auto;
+      background: white;
+      border-radius: 10px;
+      box-shadow: 0px 0px 10px rgba(0,0,0,0.1);
+      overflow: hidden;
+    }
+
+    .chat-header {
+      background: #007bff;
+      color: white;
+      padding: 15px;
+      text-align: center;
+      font-size: 18px;
+    }
+
+    .chat-box {
+      height: 300px;
+      padding: 10px;
+      overflow-y: auto;
+    }
+
+    .message {
+      margin: 10px 0;
+      padding: 10px;
+      border-radius: 8px;
+      max-width: 80%;
+    }
+
+    .user {
+      background: #dcf8c6;
+      margin-left: auto;
+      text-align: right;
+    }
+
+    .bot {
+      background: #eee;
+      margin-right: auto;
+    }
+
+    .input-area {
+      display: flex;
+      border-top: 1px solid #ccc;
+    }
+
+    input {
+      flex: 1;
+      padding: 10px;
+      border: none;
+      outline: none;
+    }
+
+    button {
+      padding: 10px;
+      background: #007bff;
+      color: white;
+      border: none;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #0056b3;
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="chat-container">
+  <div class="chat-header">
+    🤖 Order Tracking Bot
+  </div>
+
+  <div class="chat-box" id="chatBox">
+    <div class="message bot">Hi! Enter your Order ID (e.g., ORD123)</div>
+  </div>
+
+  <div class="input-area">
+    <input type="text" id="orderId" placeholder="Enter Order ID...">
+    <button onclick="trackOrder()">Send</button>
+  </div>
+</div>
+
+<script>
+async function trackOrder() {
+  const input = document.getElementById("orderId");
+  const chatBox = document.getElementById("chatBox");
+
+  const orderId = input.value.trim();
+  if (!orderId) return;
+
+  // Show user message
+  chatBox.innerHTML += `<div class="message user">${orderId}</div>`;
+
+  input.value = "";
+
+  try {
+    const res = await fetch(`http://localhost:3000/track/${orderId}`);
+    const data = await res.json();
+
+    let reply;
+
+    if (data.success) {
+      reply = `📦 Status: ${data.data.status}<br>
+               📅 Delivery: ${data.data.delivery}<br>
+               📍 Location: ${data.data.location}`;
+    } else {
+      reply = "❌ Order not found";
+    }
+
+    chatBox.innerHTML += `<div class="message bot">${reply}</div>`;
+    chatBox.scrollTop = chatBox.scrollHeight;
+
+  } catch (error) {
+    chatBox.innerHTML += `<div class="message bot">⚠️ Server error</div>`;
+  }
+}
+</script>
+
+</body>
+</html>
