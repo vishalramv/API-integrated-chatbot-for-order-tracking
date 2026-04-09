@@ -1,0 +1,26 @@
+[
+  {
+    "id": 101,
+    "product": "Laptop",
+    "status": "Shipped",
+    "expectedDelivery": "2026-04-12"
+  },
+  {
+    "id": 102,
+    "product": "Mobile",
+    "status": "Processing",
+    "expectedDelivery": "2026-04-15"
+  },
+  {
+    "id": 103,
+    "product": "Headphones",
+    "status": "Delivered",
+    "expectedDelivery": "2026-04-07"
+  },
+  {
+    "id": 104,
+    "product": "Keyboard",
+    "status": "Cancelled",
+    "expectedDelivery": "N/A"
+  }
+]
